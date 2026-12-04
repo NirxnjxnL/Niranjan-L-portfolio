@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -9,26 +8,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Niranjan.L | Portfolio",
-  description: "Portfolio of Niranjan L., a Graphic and UI/UX Designer based in Bengaluru.",
+  title: "Niranjan L. | Graphic Designer & Freelance Design",
+  description: "Niranjan L. is an independent graphic designer in Bengaluru creating brand identities, packaging, campaigns and digital visuals. Explore selected work and enquire about freelance projects.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`${plusJakartaSans.variable} font-sans antialiased min-h-screen bg-background text-foreground flex flex-col`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="en">
+      <body className={`${plusJakartaSans.variable} font-sans antialiased min-h-screen bg-background text-foreground flex flex-col`}>
+        {children}
       </body>
     </html>
   );
