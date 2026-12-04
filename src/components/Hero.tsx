@@ -5,48 +5,20 @@ import { ArrowRight, Download } from "lucide-react"
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-200/50 via-background to-background dark:from-neutral-800/50" />
-      
-      <div className="max-w-4xl mx-auto px-6 text-center">
-        <h1 
-          className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6"
-        >
-          Designing brands with <span className="text-neutral-500">purpose</span>, <span className="text-neutral-500">clarity</span>, and personality.
+    <section className="relative min-h-[85vh] flex items-center justify-center pt-28 pb-24 px-6 overflow-hidden">
+      <div className="absolute -z-10 top-20 right-[-10rem] w-[28rem] h-[28rem] rounded-full bg-accent/5 blur-3xl pointer-events-none" />
+      <div className="max-w-5xl mx-auto text-center">
+        <p className="uppercase tracking-[0.23em] text-sm font-semibold text-accent mb-7">Niranjan L. / Independent graphic designer</p>
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-[-0.055em] leading-[1.04] mb-8">
+          Design with <span className="text-accent">purpose.</span><br />Made to stand out.
         </h1>
-        
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
-        >
-          I&apos;m <strong className="text-foreground font-semibold">Niranjan L</strong>, a Brand & Graphic Designer based in Bengaluru, creating visual identities, packaging, and digital experiences that help businesses communicate with clarity and purpose.
+        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
+          I&apos;m a graphic designer based in Bengaluru. I craft visual identities, packaging and digital creatives with personality, clarity and a strong idea behind every detail.
         </motion.p>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a 
-            href="#work" 
-            className="group flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium hover:bg-primary/90 transition-all w-full sm:w-auto justify-center"
-          >
-            View Work
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a 
-            href="/Niranjan_L_Graphic_Designer_Resume.pdf?v=2" 
-            download="Niranjan_L_Graphic_Designer_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-secondary text-secondary-foreground px-8 py-4 rounded-full font-medium hover:bg-secondary/80 transition-all border border-border w-full sm:w-auto justify-center"
-          >
-            <Download className="h-4 w-4" />
-            Download Resume
-          </a>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <a href="#work" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-8 py-4 font-semibold hover:opacity-90 transition-opacity w-full sm:w-auto">Explore work <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-[#F6F3EC] px-8 py-4 font-semibold hover:opacity-90 transition-opacity w-full sm:w-auto">Start a project <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="/Niranjan_L_Graphic_Designer_Resume.pdf" download className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-3"><Download size={16} aria-hidden="true" /> Resume</a>
         </motion.div>
       </div>
     </section>
