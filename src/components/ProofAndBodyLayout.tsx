@@ -9,9 +9,7 @@ import {
   Maximize2,
   X,
   Palette,
-  Type,
   Layers,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
   Compass,
@@ -174,10 +172,6 @@ export default function ProofAndBodyLayout() {
     const idx = galleryItems.findIndex(item => item.src === src)
     if (idx !== -1) {
       setLightboxIndex(idx)
-    } else {
-      // fallback
-      galleryItems.push({ src, title: "Image Inspection", caption: "Original assessment artwork." })
-      setLightboxIndex(galleryItems.length - 1)
     }
   }
 
@@ -224,7 +218,7 @@ export default function ProofAndBodyLayout() {
         </div>
       </nav>
 
-      <main className="pt-24 md:pt-32 pb-24 space-y-28 md:space-y-36">
+      <main id="main-content" className="pt-24 md:pt-32 pb-24 space-y-28 md:space-y-36">
 
         {/* ================================================================= */}
         {/* 01 — HERO SECTION                                                 */}

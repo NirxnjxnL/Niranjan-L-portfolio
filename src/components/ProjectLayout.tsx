@@ -1,8 +1,9 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, MotionConfig } from "framer-motion"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 import { projectsData } from "@/data/projects"
 import MythiliMiracleLayout from "@/components/MythiliMiracleLayout"
 import LeMiamiLayout from "@/components/LeMiamiLayout"
@@ -26,6 +27,14 @@ const ProjectFooter = ({ tools }: { tools?: string[] }) => {
 };
 
 export default function ProjectLayout({ slug }: { slug: string }) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ProjectLayoutContent slug={slug} />
+    </MotionConfig>
+  )
+}
+
+function ProjectLayoutContent({ slug }: { slug: string }) {
   if (slug === "mythili-miracle") {
     return <MythiliMiracleLayout />
   }
@@ -104,8 +113,8 @@ export default function ProjectLayout({ slug }: { slug: string }) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-6xl mx-auto">
                 {collection.items.map((item, iIdx) => (
                   <div key={iIdx} className="space-y-6">
-                    <div className="w-full aspect-[4/5] bg-muted rounded-3xl overflow-hidden border border-border flex items-center justify-center bg-neutral-100 dark:bg-neutral-900">
-                      <img src={encodeURI(item.image)} alt={item.title} className="w-full h-full object-contain" />
+                    <div className="w-full aspect-[4/5] bg-muted rounded-3xl overflow-hidden border border-border flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 relative">
+                      <Image src={item.image} alt={item.title} fill quality={90} sizes="(max-width: 768px) 100vw, 560px" className="object-contain" />
                     </div>
                     <div className="space-y-3">
                       <h3 className="text-2xl font-bold">{item.title}</h3>
@@ -146,7 +155,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
 
         <section className={`relative w-full h-screen bg-muted flex justify-center overflow-hidden ${project.type === 'Design Assignment' ? 'items-center' : 'items-end pb-24'}`}>
           {project.heroImage ? (
-            <img src={encodeURI(project.heroImage)} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
+            <Image src={project.heroImage} alt={project.title} fill priority quality={90} sizes="100vw" className="object-cover" />
           ) : (
             <div className="absolute inset-0 bg-neutral-900 flex items-center justify-center"></div>
           )}
@@ -227,7 +236,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
               {/* Actual Full Width Image */}
               {section.fullWidthImage && (
                 <motion.section {...fadeIn} className="w-full max-w-6xl mx-auto">
-                  <img src={encodeURI(section.fullWidthImage)} alt={section.title} className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
+                  <Image src={section.fullWidthImage} alt={section.title} width={1600} height={1200} quality={90} sizes="(max-width: 1200px) 100vw, 1152px" className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
                 </motion.section>
               )}
 
@@ -235,7 +244,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
               {section.images && section.images.length > 0 && (
                 <motion.section {...fadeIn} className={`grid grid-cols-1 ${section.images.length === 1 ? '' : section.images.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-8 max-w-6xl mx-auto`}>
                   {section.images.map((img, imgIndex) => (
-                    <img key={imgIndex} src={encodeURI(img)} alt={`${section.title} ${imgIndex + 1}`} className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
+                    <Image key={imgIndex} src={img} alt={`${section.title} ${imgIndex + 1}`} width={1200} height={1200} quality={90} sizes="(max-width: 768px) 100vw, 560px" className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
                   ))}
                 </motion.section>
               )}
@@ -243,11 +252,11 @@ export default function ProjectLayout({ slug }: { slug: string }) {
               {section.mainMockup && section.socialPosts && (
                 <motion.section {...fadeIn} className="flex flex-col md:flex-row gap-8 max-w-6xl mx-auto items-start">
                   <div className="w-full md:max-w-sm shrink-0">
-                    <img src={encodeURI(section.mainMockup)} alt={`${section.title} Main Mockup`} className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
+                    <Image src={section.mainMockup} alt={`${section.title} Main Mockup`} width={800} height={1200} quality={90} sizes="(max-width: 768px) 100vw, 384px" className="w-full h-auto rounded-3xl object-contain border border-border bg-white dark:bg-neutral-900" />
                   </div>
                   <div className="grid grid-cols-2 gap-4 w-full">
                     {section.socialPosts.map((post, postIndex) => (
-                      <img key={postIndex} src={encodeURI(post)} alt={`${section.title} Post ${postIndex + 1}`} className="w-full h-auto rounded-xl object-contain border border-border bg-white dark:bg-neutral-900" />
+                      <Image key={postIndex} src={post} alt={`${section.title} Post ${postIndex + 1}`} width={800} height={1000} quality={90} sizes="(max-width: 768px) 50vw, 360px" className="w-full h-auto rounded-xl object-contain border border-border bg-white dark:bg-neutral-900" />
                     ))}
                   </div>
                 </motion.section>
@@ -297,7 +306,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
       {/* Hero */}
       <section className="relative w-full h-screen bg-muted flex items-end justify-center pb-24 overflow-hidden">
         {project.heroImage ? (
-          <img src={encodeURI(project.heroImage)} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
+          <Image src={project.heroImage} alt={project.title} fill priority quality={90} sizes="100vw" className="object-cover" />
         ) : (
           <div className="absolute inset-0 bg-neutral-900 flex items-center justify-center" />
         )}
@@ -395,7 +404,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
           {project.conceptDevelopment.sketches && project.conceptDevelopment.sketches.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
               {project.conceptDevelopment.sketches.map((img, i) => (
-                <img key={i} src={encodeURI(img)} alt={`Sketch ${i + 1}`} className="w-full rounded-2xl border border-border" />
+                <Image key={i} src={img} alt={`Sketch ${i + 1}`} width={1200} height={900} quality={90} sizes="(max-width: 768px) 100vw, 560px" className="w-full h-auto rounded-2xl border border-border" />
               ))}
             </div>
           )}
@@ -409,7 +418,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
               <p className="text-lg text-muted-foreground leading-relaxed">{project.theConcept.text}</p>
             </div>
             <div className="w-full md:w-1/2">
-              <img src={encodeURI(project.theConcept.image)} alt="Final Logo Concept" className="w-full rounded-3xl border border-border" />
+              <Image src={project.theConcept.image} alt="Final Logo Concept" width={1200} height={1200} quality={90} sizes="(max-width: 768px) 100vw, 560px" className="w-full h-auto rounded-3xl border border-border" />
             </div>
           </div>
         </motion.section>
@@ -431,11 +440,11 @@ export default function ProjectLayout({ slug }: { slug: string }) {
             </div>
           </div>
           
-          <img src={encodeURI(project.identitySystem.image)} alt="Identity System" className="w-full rounded-3xl border border-border" />
+          <Image src={project.identitySystem.image} alt="Identity System" width={1600} height={1200} quality={90} sizes="(max-width: 1200px) 100vw, 1152px" className="w-full h-auto rounded-3xl border border-border" />
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {project.identitySystem.alternateLogos.map((logo, i) => (
-              <img key={i} src={encodeURI(logo)} alt={`Alternate Logo ${i + 1}`} className="w-full rounded-2xl border border-border bg-neutral-100 dark:bg-neutral-900" />
+              <Image key={i} src={logo} alt={`Alternate Logo ${i + 1}`} width={800} height={800} quality={90} sizes="(max-width: 640px) 100vw, 360px" className="w-full h-auto rounded-2xl border border-border bg-neutral-100 dark:bg-neutral-900" />
             ))}
           </div>
         </motion.section>
@@ -451,7 +460,7 @@ export default function ProjectLayout({ slug }: { slug: string }) {
             )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {project.uiDesign.screens.map((screen, idx) => (
-                <img key={idx} src={encodeURI(screen)} alt={`UI Screen ${idx + 1}`} className="w-full rounded-[2.5rem] border-4 border-border shadow-xl bg-neutral-100 dark:bg-neutral-900 object-contain" />
+                <Image key={idx} src={screen} alt={`UI Screen ${idx + 1}`} width={900} height={1800} quality={90} sizes="(max-width: 768px) 100vw, 360px" className="w-full h-auto rounded-[2.5rem] border-4 border-border shadow-xl bg-neutral-100 dark:bg-neutral-900 object-contain" />
               ))}
             </div>
           </motion.section>
@@ -463,12 +472,12 @@ export default function ProjectLayout({ slug }: { slug: string }) {
             <h2 className="text-3xl font-bold text-center">Brand Applications</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {project.applications.merch.map((img, i) => (
-                <img key={i} src={encodeURI(img)} alt={`Merch ${i + 1}`} className="w-full rounded-2xl border border-border" />
+                <Image key={i} src={img} alt={`Merch ${i + 1}`} width={800} height={800} quality={90} sizes="(max-width: 768px) 50vw, 270px" className="w-full h-auto rounded-2xl border border-border" />
               ))}
             </div>
             <div className="grid grid-cols-1 gap-6">
               {project.applications.environment.map((img, i) => (
-                <img key={i} src={encodeURI(img)} alt={`Environment ${i + 1}`} className="w-full rounded-3xl border border-border" />
+                <Image key={i} src={img} alt={`Environment ${i + 1}`} width={1600} height={1000} quality={90} sizes="(max-width: 1200px) 100vw, 1152px" className="w-full h-auto rounded-3xl border border-border" />
               ))}
             </div>
           </motion.section>

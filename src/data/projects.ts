@@ -343,8 +343,8 @@ export const projectsData: ProjectData[] = [
           "The design system creates consistency across every screen while improving usability and scalability. Careful hierarchy ensures information remains easy to scan without overwhelming users."
         ],
         images: [
-          '/images/flowy/ui-welcome.png',
-          '/images/flowy/ui-home.png'
+          '/images/flowy/ui-Welcome.png',
+          '/images/flowy/ui-Home.png'
         ]
       },
       {
@@ -353,7 +353,7 @@ export const projectsData: ProjectData[] = [
           "Every decision—from typography and color to navigation and layout—was guided by the goal of making users feel calm, supported, and focused."
         ],
         images: [
-          '/images/flowy/ui-activity.png',
+          '/images/flowy/ui-Activity.png',
           '/images/flowy/logo-secondary.png',
           '/images/flowy/logo-icon.png'
         ]
