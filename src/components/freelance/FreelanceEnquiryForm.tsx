@@ -88,8 +88,21 @@ export default function FreelanceEnquiryForm() {
   const [errors, setErrors] = React.useState<ValidationErrors>({})
   const [status, setStatus] = React.useState<SubmissionStatus>("idle")
   const isSubmittingRef = React.useRef(false)
+  const formRef = React.useRef<HTMLFormElement>(null)
 
   const formId = (process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "").trim()
+  const formspreeEndpoint = formId ? `https://formspree.io/f/${encodeURIComponent(formId)}` : ""
+
+  React.useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        isSubmittingRef.current = false
+        setStatus((prev) => (prev === "submitting" ? "idle" : prev))
+      }
+    }
+    window.addEventListener("pageshow", handlePageShow)
+    return () => window.removeEventListener("pageshow", handlePageShow)
+  }, [])
 
   const handleChange = (field: keyof EnquiryFormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -161,6 +174,7 @@ export default function FreelanceEnquiryForm() {
 
     isSubmittingRef.current = true
     setStatus("submitting")
+    let redirectingToCaptcha = false
 
     const cleanName = form.clientName.trim()
     const cleanEmail = form.email.trim()
@@ -182,7 +196,7 @@ export default function FreelanceEnquiryForm() {
     }
 
     try {
-      const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
+      const response = await fetch(formspreeEndpoint, {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -194,12 +208,27 @@ export default function FreelanceEnquiryForm() {
       if (response.ok) {
         setStatus("success")
       } else {
+        const errorData = (await response.json().catch(() => null)) as { error?: string } | null
+        const requiresBuiltInCaptcha =
+          response.status === 403 &&
+          typeof errorData?.error === "string" &&
+          /recaptcha|custom key/i.test(errorData.error)
+
+        if (requiresBuiltInCaptcha && formRef.current) {
+          // Formspree built-in reCAPTCHA blocks Accept: application/json AJAX;
+          // fall back to native POST so Formspree's hosted CAPTCHA challenge runs.
+          redirectingToCaptcha = true
+          formRef.current.submit()
+          return
+        }
         setStatus("error")
       }
     } catch {
       setStatus("error")
     } finally {
-      isSubmittingRef.current = false
+      if (!redirectingToCaptcha) {
+        isSubmittingRef.current = false
+      }
     }
   }
 
@@ -257,10 +286,19 @@ export default function FreelanceEnquiryForm() {
 
   return (
     <form
+      ref={formRef}
+      action={formspreeEndpoint || undefined}
+      method="POST"
       onSubmit={handleSubmit}
       noValidate
       className="relative p-6 md:p-8 rounded-2xl border border-border bg-card space-y-6"
     >
+      <input
+        type="hidden"
+        name="_subject"
+        value={`New Freelance Enquiry — ${form.clientName.trim().replace(/[\r\n]+/g, " ") || "Client"} — ${form.serviceRequired || "Design"}`}
+      />
+
       {/* Honeypot field for Formspree spam filtering */}
       <div
         aria-hidden="true"
@@ -293,7 +331,6 @@ export default function FreelanceEnquiryForm() {
             type="text"
             required
             maxLength={MAX_LENGTHS.clientName}
-            disabled={isSubmitting}
             value={form.clientName}
             onChange={(e) => handleChange("clientName", e.target.value)}
             aria-invalid={Boolean(errors.clientName)}
@@ -322,7 +359,6 @@ export default function FreelanceEnquiryForm() {
             type="email"
             required
             maxLength={MAX_LENGTHS.email}
-            disabled={isSubmitting}
             value={form.email}
             onChange={(e) => handleChange("email", e.target.value)}
             aria-invalid={Boolean(errors.email)}
@@ -353,7 +389,6 @@ export default function FreelanceEnquiryForm() {
             name="business_name"
             type="text"
             maxLength={MAX_LENGTHS.businessName}
-            disabled={isSubmitting}
             value={form.businessName}
             onChange={(e) => handleChange("businessName", e.target.value)}
             aria-invalid={Boolean(errors.businessName)}
@@ -380,7 +415,6 @@ export default function FreelanceEnquiryForm() {
             id="serviceRequired"
             name="service_required"
             required
-            disabled={isSubmitting}
             value={form.serviceRequired}
             onChange={(e) => handleChange("serviceRequired", e.target.value)}
             aria-invalid={Boolean(errors.serviceRequired)}
@@ -421,7 +455,6 @@ export default function FreelanceEnquiryForm() {
           rows={4}
           required
           maxLength={MAX_LENGTHS.projectDescription}
-          disabled={isSubmitting}
           value={form.projectDescription}
           onChange={(e) => handleChange("projectDescription", e.target.value)}
           aria-invalid={Boolean(errors.projectDescription)}
@@ -449,7 +482,6 @@ export default function FreelanceEnquiryForm() {
           <select
             id="estimatedBudget"
             name="estimated_budget"
-            disabled={isSubmitting}
             value={form.estimatedBudget}
             onChange={(e) => handleChange("estimatedBudget", e.target.value)}
             className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
@@ -475,7 +507,6 @@ export default function FreelanceEnquiryForm() {
           <select
             id="expectedTimeline"
             name="expected_timeline"
-            disabled={isSubmitting}
             value={form.expectedTimeline}
             onChange={(e) => handleChange("expectedTimeline", e.target.value)}
             className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
@@ -504,7 +535,6 @@ export default function FreelanceEnquiryForm() {
           name="reference_links"
           type="text"
           maxLength={MAX_LENGTHS.referenceLinks}
-          disabled={isSubmitting}
           value={form.referenceLinks}
           onChange={(e) => handleChange("referenceLinks", e.target.value)}
           aria-invalid={Boolean(errors.referenceLinks)}
