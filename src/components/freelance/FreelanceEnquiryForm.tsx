@@ -123,7 +123,8 @@ export default function FreelanceEnquiryForm() {
 
   const mountRecaptchaWidget = React.useCallback(() => {
     if (!recaptchaSiteKey || !recaptchaContainerRef.current || widgetIdRef.current !== null) return
-    if (!window.grecaptcha?.render) return
+    const grecaptcha = window.grecaptcha
+    if (!grecaptcha) return
 
     const doRender = () => {
       if (!recaptchaContainerRef.current || widgetIdRef.current !== null || !window.grecaptcha?.render) return
@@ -136,6 +137,10 @@ export default function FreelanceEnquiryForm() {
         },
         "expired-callback": () => {
           setRecaptchaToken("")
+          setErrors((prev) => ({
+            ...prev,
+            recaptcha: "CAPTCHA verification expired. Please check the box again.",
+          }))
         },
         "error-callback": () => {
           setRecaptchaToken("")
@@ -147,9 +152,9 @@ export default function FreelanceEnquiryForm() {
       })
     }
 
-    if (typeof window.grecaptcha.ready === "function") {
-      window.grecaptcha.ready(doRender)
-    } else {
+    if (typeof grecaptcha.ready === "function") {
+      grecaptcha.ready(doRender)
+    } else if (typeof grecaptcha.render === "function") {
       doRender()
     }
   }, [recaptchaSiteKey, resolvedTheme])
